@@ -81,7 +81,6 @@ def _unsqueeze_dims_fx(tensor: torch.Tensor) -> Tuple[torch.Tensor, int]:
     return tensor, tensor_dim
 
 
-@torch.jit.script
 def _unsqueeze_dims_jit(tensor: torch.Tensor) -> Tuple[torch.Tensor, int]:
     return _unsqueeze_dims_fx(tensor)
 
@@ -97,7 +96,6 @@ def _squeeze_dims_fx(tensor: torch.Tensor, tensor_dim: int) -> torch.Tensor:
     return tensor
 
 
-@torch.jit.script
 def _squeeze_dims_jit(tensor: torch.Tensor, tensor_dim: int) -> torch.Tensor:
     return _squeeze_dims_fx(tensor, tensor_dim)
 

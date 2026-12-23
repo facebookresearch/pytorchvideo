@@ -14,6 +14,8 @@ from pytorchvideo.transforms import (
     CutMix,
     MixUp,
     MixVideo,
+    MoveChannelFront,
+    MoveChannelRear,
     Normalize,
     OpSampler,
     Permute,
@@ -1216,6 +1218,13 @@ class TestTransforms(unittest.TestCase):
         self.assertEqual(t, num_subsample)
         self.assertEqual(h, crop_size)
         self.assertEqual(w, crop_size)
+
+    def test_move_channel(self):
+        video = torch.rand(3, 8, 20, 30)
+        channel_last = MoveChannelRear()(video)
+
+        self.assertTrue(torch.equal(channel_last, video.permute(1, 2, 3, 0)))
+        self.assertTrue(torch.equal(MoveChannelFront()(channel_last), video))
 
     def test_div_255(self):
         t, c, h, w = 8, 3, 200, 200
