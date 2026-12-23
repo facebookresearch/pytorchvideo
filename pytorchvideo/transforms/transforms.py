@@ -241,7 +241,6 @@ class MoveChannelRear(torch.nn.Module):
     def __init__(self):
         super().__init__()
 
-    @torch.jit.script_method
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """
         Args:
@@ -259,7 +258,6 @@ class MoveChannelFront(torch.nn.Module):
     def __init__(self):
         super().__init__()
 
-    @torch.jit.script_method
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """
         Args:
