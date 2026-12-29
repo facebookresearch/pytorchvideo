@@ -205,7 +205,11 @@ for time_stamp in time_stamp_range:
 
     # Generate actions predictions for the bounding boxes in the clip.
     # The model here takes in the pre-processed video clip and the detected bounding boxes.
-    preds = video_model(inputs.unsqueeze(0).to(device), inp_boxes.to(device))
+    if isinstance(inputs, list):
+        inputs = [inp.unsqueeze(0).to(device) for inp in inputs]
+    else:
+        inputs = inputs.unsqueeze(0).to(device)
+    preds = video_model(inputs, inp_boxes.to(device))
 
 
     preds= preds.to('cpu')
